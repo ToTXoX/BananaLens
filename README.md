@@ -43,9 +43,11 @@ BananaLens/
             ├── SKILL.md                              # Agent 主运行手册（渐进式加载入口）
             ├── scripts/
             │   └── nano_banana.py                    # 零第三方依赖 Nano Banana REST API CLI
-            ├── presets/                              # 已验证固化的实战风格预设库
+            ├── presets/                              # 风格预设库，各项验证状态见索引
             │   ├── README.md                         # 预设索引与新预设沉淀规范
             │   ├── inoue-1995-bw-manga.md            # 井上雄彦 1995 后期黑白内页（V4 实测收敛）
+            │   ├── kishimoto-2009-bw-manga.md        # 岸本齐史《火影忍者》第二部黑白内页（上海第二版）
+            │   ├── fujimoto-look-back-bw-manga.md    # 藤本树《蓦然回首》黑白内页（川渝番外）
             │   ├── araki-1998-color-manga.md         # 荒木飞吕彦 1998 黄金之风彩漫（V5 实测收敛）
             │   └── akutami-raw-sketch-manga.md       # 芥见下下粗粝奔放黑白草稿漫（实战验证）
             ├── references/

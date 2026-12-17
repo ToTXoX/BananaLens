@@ -15,7 +15,7 @@ description: >-
 
 ## 目录导航（按需加载）
 
-- **内置已验证风格预设**：[presets/README.md](./presets/README.md) — 已固化的实战收敛风格库（井上雄彦 1995 黑白漫、荒木飞吕彦 1998 彩漫、芥见下下粗粝黑白草稿漫），点名即可直接复用
+- **内置风格预设**：[presets/README.md](./presets/README.md) — 井上雄彦 1995 黑白漫、[岸本齐史《火影忍者》第二部黑白内页（上海第二版）](./presets/kishimoto-2009-bw-manga.md)、[藤本树《蓦然回首》黑白内页](./presets/fujimoto-look-back-bw-manga.md)、荒木飞吕彦 1998 彩漫、芥见下下粗粝黑白草稿漫，点名即可直接复用
 - **风格解构与用户访谈**：[references/style-deconstruction.md](./references/style-deconstruction.md) — 5 轴物理工艺拆解法 + 无参考图时的低摩擦访谈提纲
 - **Nano Banana 提示词法则**：[references/nano-banana-rules.md](./references/nano-banana-rules.md) — 正向框架、触发词雷区替换表、6 段/4 段式提示词公式与多轮 Keep Clause
 - **盲测诊断与纠偏手册**：[references/convergence-diagnostics.md](./references/convergence-diagnostics.md) — 5 类典型坍缩（衍生动画污染、油腻反光、矢量过滑、钟摆过矫、AI 过度精致/浮夸）与实测案例
@@ -57,9 +57,10 @@ python .agents/skills/banana-lens/scripts/nano_banana.py --check-env
 
 先判断用户目标是否命中内置预设或已提供参考图；若信息不足，读取 [references/style-deconstruction.md](./references/style-deconstruction.md)。
 
-- **入口 0 — 命中内置已验证预设（最快复用）**：
-  1. 先查 [presets/README.md](./presets/README.md) 是否已有匹配风格（如井上雄彦 1995 黑白内页、荒木飞吕彦 1998 彩漫、芥见下下粗粝黑白漫）。
-  2. 若命中，直接读取对应预设文件，**锁死风格固定段**，仅按用户需求替换主体/姿态/分镜槽位出图；仅在出现新偏差时再进入阶段 3 微调。
+- **入口 0 — 命中内置预设（最快复用）**：
+  1. 先查 [presets/README.md](./presets/README.md) 是否已有匹配风格。「岸本黑白漫」「疾风传漫画内页」「上海第二版」对应 [kishimoto-2009-bw-manga](./presets/kishimoto-2009-bw-manga.md)，默认使用纯文字模板。
+  2. 「藤本树画风」「蓦然回首黑白漫」「川渝番外画风」对应 [fujimoto-look-back-bw-manga](./presets/fujimoto-look-back-bw-manga.md)，默认纯文字。指定藤本树其他作品时按该作单独校准。
+  3. 若命中，读取对应预设文件，核对验证范围，保留固定段，仅按用户需求替换主体、姿态和分镜槽位。出现新偏差时再进入阶段 3 微调。
 
 - **入口 A — 用户已提供 1–3 张参考图（首选）**：
   1. 用 `read_file` 仔细查看参考图，**忽略背景建筑、封面文字与装饰元素**，只看主体本体。
