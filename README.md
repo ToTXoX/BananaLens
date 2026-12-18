@@ -38,6 +38,13 @@ BananaLens 是一个给 AI Agent 用的漫画创作技能。你用中文说出�
 
 <table align="center">
   <tr>
+    <td align="center" width="50%" valign="top"><a href="./docs/manga-notes/images/office-final.png"><img src="./docs/manga-notes/images/office-final.png" alt="办公室里，银发女子轻捏猫耳，猫尾巴绕住了她的手腕" width="100%"></a><br>尾巴绕腕</td>
+    <td align="center" width="50%" valign="top"><a href="./docs/manga-notes/images/yuri-daily-v2.png"><img src="./docs/manga-notes/images/yuri-daily-v2.png" alt="两人吵架时仍十指相扣，转头一起看向劝架的紫发姑娘" width="94%"></a><br>牵手拌嘴</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
     <td align="center" width="25%"><a href="./examples/naruto-shanghai/result.jpg"><img src="./examples/naruto-shanghai/result.jpg" alt="两位少年在上海外滩合影" width="100%"></a><br>外滩合影</td>
     <td align="center" width="25%"><a href="./examples/history/araki-later.jpg"><img src="./examples/history/araki-later.jpg" alt="穿蓝色夹克的眼镜青年竖起食指示意安静" width="100%"></a><br>蓝衣青年</td>
     <td align="center" width="25%"><a href="./examples/history/fujimoto-later.png"><img src="./examples/history/fujimoto-later.png" alt="两个女孩吃重庆小面的黑白分镜" width="88%"></a><br>重庆小面</td>
