@@ -30,6 +30,10 @@
 
 ## 三、Track A：纯文本通用模板（单图或单页漫画，替换 `{...}`）
 
+**套用[七模块模板](../templates/prompt.md)**　先把固定画法记入 `STYLE`，再按下面的对应关系生成完整提示词。
+
+保留粗笔、飞白和刮擦排线。填写 `{SUBJECT_OR_PAGE_STORYBOARD}` 时，单幅合并 `CHARACTER`、`SCENE`、`STORY` 和构图，多格按 `STORYBOARD` 排列镜头，并将对应动作与 `DIALOGUE` 放在各格内。用 `OUTPUT` 核对方向、语言和画幅。
+
 ```text
 Authentic high-contrast black-and-white Japanese dark shonen manga manuscript page by Gege Akutami (Jujutsu Kaisen late-arc 237 style), executed as a raw, energetic, intentionally unpolished hand-drawn ink sketch on stark white paper.
 

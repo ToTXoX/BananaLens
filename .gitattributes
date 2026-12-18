@@ -4,3 +4,5 @@
 *.jpeg binary
 *.webp binary
 *.pdf binary
+
+examples/**/prompt.txt -text

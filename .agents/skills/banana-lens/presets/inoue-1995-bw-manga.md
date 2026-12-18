@@ -31,6 +31,10 @@
 
 ## 三、Track A：纯文本通用模板（锁死风格段，替换 `{...}`）
 
+**套用[七模块模板](../templates/prompt.md)**　先把固定画法记入 `STYLE`，再按下面的对应关系生成完整提示词。
+
+固定 G 笔线、实黑、短排线和白纸。`CHARACTER` 填入 `{SUBJECT}`，`STORY` 的动作和表情填入 `{EXPRESSION_AND_POSE}`。`{BACKGROUND_OR_PANEL}` 用于 `SCENE` 与 `STORYBOARD`，多格时按格加入 `DIALOGUE`。按 `OUTPUT` 选择单幅或跨页，跨页时去掉单幅的无边框、无字要求。
+
 ```text
 Pure 1-bit black-and-white 1995 Japanese shonen manga interior page drawing in Takehiko Inoue's mid-1990s Slam Dunk manga ink style, rendered strictly in crisp solid pitch-black G-pen ink on a completely pure, uniform stark white (#FFFFFF) background with zero paper tint, zero vignette, and zero gray wash.
 

@@ -29,6 +29,10 @@
 
 ## 三、Track A：纯文本通用模板（V5 完整 6 段式，替换 `{...}`）
 
+**套用[七模块模板](../templates/prompt.md)**　先把固定画法记入 `STYLE`，再按下面的对应关系生成完整提示词。
+
+把笔触、色块层次和 `{PALETTE}` 配色写入画风。`CHARACTER` 填入 `{SUBJECT}`，`STORY` 与 `STORYBOARD` 的姿态和视角填入 `{POSE_AND_FACE}`，`SCENE` 填入 `{BACKGROUND}`。按 `DIALOGUE` 与 `OUTPUT` 核对有无文字、画幅和色彩，避免套用黑白页的约束。
+
 ```text
 Authentic 1998 Weekly Shonen Jump manga scan in Hirohiko Araki's late-1990s hand-inked G-pen style, colored strictly like an official Shueisha high-contrast pop-art comic page where raw analog black-and-white Japanese ink linework dominates 70% of the visual structure and sits strictly on top of flat printed color.
 

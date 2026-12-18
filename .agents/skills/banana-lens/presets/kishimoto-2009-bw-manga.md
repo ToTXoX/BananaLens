@@ -24,6 +24,10 @@
 
 ## 三、Track A 纯文字模板（默认）
 
+**套用[七模块模板](../templates/prompt.md)**　先把固定画法记入 `STYLE`，再按下面的对应关系生成完整提示词。
+
+保留钢笔线、下颌转折和黑白处理的原句。用 `STORYBOARD` 的主镜头填写 `{FOCUS}`。这里的 `{SCENE}` 代表完整画面描述，先写 `OUTPUT` 的阅读与文字方向，再把 `CHARACTER`、`SCENE`、`STORY`、`STORYBOARD`、`DIALOGUE` 按格合并。上海原稿保留在下方，复测时按原始填法使用。
+
 固定段取自上海第二版。只替换 `{FOCUS}` 和 `{SCENE}`。单张特写可用一句话指定画面焦点，再描述角色、姿态、视线和背景。多格页先读[分镜指南](../references/comic-storyboard-addon.md)，把阅读顺序、台词和各格内容写入场景。不要把上海地标、影分身或四格排版带进无关题材。
 
 ```text

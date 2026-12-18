@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 206" width="1120" height="206" role="img" aria-labelledby="title desc">
+  <title id="title">BananaLens</title>
+  <desc id="desc">黄色漫画刊头，放大镜中是一只用黑墨和网点绘制的眼睛。</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#111"/>
+    </pattern>
+    <clipPath id="lens"><circle cx="914" cy="94" r="75"/></clipPath>
+    <path id="a" fill-rule="evenodd" d="M4 48Q4 23 36 23Q67 23 67 49V101H45L44 94Q36 103 22 103Q0 103 0 81Q0 60 26 57L43 55V49Q43 41 35 41Q27 41 26 48ZM43 69L33 71Q23 72 23 79Q23 86 31 86Q43 86 43 74Z"/>
+    <path id="n" d="M0 25H23V34Q31 23 45 23Q67 23 67 49V101H42V55Q42 44 34 44Q25 44 25 56V101H0Z"/>
+  </defs>
+  <path fill="#ffda32" d="M0 0H1120V206H0Z"/>
+  <path fill="url(#dots)" opacity=".45" d="M0 0H205L0 78ZM0 127L217 206H0ZM782 0H1120V206H630Z"/>
+  <g fill="#101010" transform="translate(58 32) skewX(-10) scale(.94 .965)">
+    <path fill-rule="evenodd" d="M0 0H43Q76 0 76 26Q76 42 62 48Q80 53 80 73Q80 101 45 101H0ZM27 20V40H39Q50 40 50 30Q50 20 39 20ZM27 59V81H41Q53 81 53 70Q53 59 41 59Z"/>
+    <use href="#a" x="84"/><use href="#n" x="157"/><use href="#a" x="229"/>
+    <use href="#n" x="302"/><use href="#a" x="374"/>
+    <path d="M450 0H478V78H517V101H450Z"/>
+    <path fill-rule="evenodd" transform="translate(517)" d="M70 69H25Q26 85 39 85Q47 85 50 78H70Q65 103 38 103Q0 103 0 63Q0 23 37 23Q73 23 70 69ZM25 54H47Q47 41 36 41Q26 41 25 54Z"/>
+    <use href="#n" x="593"/>
+    <path transform="translate(665)" d="M66 48H44Q43 40 33 40Q25 40 25 46Q25 51 41 54Q68 59 68 78Q68 103 34 103Q1 103 0 77H24Q25 86 35 86Q44 86 44 80Q44 75 29 72Q2 67 2 48Q2 23 34 23Q65 23 66 48Z"/>
+  </g>
+  <path d="M41 162H84M590 162H719" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="99" y="168" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="3" fill="#101010">MANGA  /  ILLUSTRATION  /  PROMPT STUDIES</text>
+  <path d="M814 0H1120V206H737Z" fill="white"/>
+  <path d="M801 0H809L732 206H724ZM821 0H824L747 206H744Z" fill="#111"/>
+  <g fill="#111">
+    <path d="M826 0L886 61L836 0ZM850 0L894 57L855 0ZM906 0L910 42L913 0ZM1013 0L966 45L1026 0ZM1051 0L969 55L1072 0ZM1120 10L971 66L1120 27ZM1120 35L1022 64L1120 40ZM1120 51L995 77L1120 59ZM1120 82L1004 89L1120 86ZM1120 106L987 97L1120 118ZM1120 139L1022 116L1120 149ZM1120 165L982 119L1120 185ZM1120 198L1061 170L1120 205ZM775 206L861 139L796 206ZM811 206L862 150L818 206ZM852 206L890 145L860 206ZM883 206L900 164L888 206ZM930 206L928 159L939 206ZM1068 206L974 129L1092 206ZM806 40L865 67L804 48ZM797 64L865 81L796 68ZM785 96L853 94L783 102ZM768 141L848 115L765 148Z"/>
+    <path d="M982 131L1068 205L1066 206H1010L959 153Z"/>
+    <circle cx="914" cy="94" r="88"/>
+  </g>
+  <g clip-path="url(#lens)" fill="#111">
+    <circle cx="914" cy="94" r="75" fill="white"/>
+    <path d="M832 88Q900 30 995 50L974 0H829Z" fill="url(#dots)"/>
+    <path d="M845 71Q908 37 987 48Q916 27 845 71M838 69Q878 38 937 32L928 28Q865 33 838 69M849 110Q886 51 982 62L961 71Q894 63 849 110"/>
+    <path d="M849 114Q886 53 989 62L984 72Q901 58 849 114M860 115Q914 158 971 103Q920 164 860 115M884 140Q924 152 954 132Q921 156 884 140"/>
+    <path fill="#ffda32" stroke="#111" stroke-width="4" d="M888 79Q916 64 949 69C971 145 873 152 888 79Z"/>
+    <ellipse cx="918" cy="91" rx="22" ry="30"/>
+    <circle cx="903" cy="84" r="8" fill="white"/>
+    <path fill="white" d="M934 93L937 105L949 108L937 111L934 123L931 111L919 108L931 105Z"/>
+    <path d="M859 117L866 135M866 124L875 142M874 131L883 147M946 137L968 118M952 138L973 120M859 99L849 91M863 94L855 86M870 87L864 79" stroke="#111" stroke-width="1.6"/>
+  </g>
+  <path d="M983 145L1040 195" stroke="#ffda32" stroke-width="5"/>
+  <rect x="2" y="2" width="1116" height="202" stroke="#111" stroke-width="4" fill="none"/>
+</svg>

@@ -26,6 +26,10 @@
 
 ## 三、Track A 纯文字模板（默认）
 
+**套用[七模块模板](../templates/prompt.md)**　先把固定画法记入 `STYLE`，再按下面的对应关系生成完整提示词。
+
+把松动的墨线、黑发和浅网点留在画风里。`CHARACTER` 填入 `{SUBJECT}`，`STORY` 的瞬间和 `STORYBOARD` 的视角填入 `{MOMENT}`，`SCENE` 填入 `{SCENE}`。多格页在场景后按阅读顺序展开镜头和 `DIALOGUE`，用 `OUTPUT` 核对画幅和文字方向。
+
 保留前两段，按本次要求替换三个槽位。单张用 `{SCENE}` 指定景别、环境和有无文字。多格页先读[分镜指南](../references/comic-storyboard-addon.md)，再把格位、阅读方向和对白写进场景。每次独立提交，只传填好的文本。
 
 ```text
