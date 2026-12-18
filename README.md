@@ -39,7 +39,7 @@ BananaLens 是一个给 AI Agent 用的漫画创作技能。你用中文说出�
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="./examples/naruto-shanghai/result.jpg"><img src="./examples/naruto-shanghai/result.jpg" alt="两位少年在上海外滩合影" width="100%"></a><br>外滩合影</td>
-    <td align="center" width="25%"><a href="./examples/history/araki-later.jpg"><img src="./examples/history/araki-later.jpg" alt="身穿蓝色西装的青年，彩色人物插画" width="100%"></a><br>蓝色西装</td>
+    <td align="center" width="25%"><a href="./examples/history/araki-later.jpg"><img src="./examples/history/araki-later.jpg" alt="穿蓝色夹克的眼镜青年竖起食指示意安静" width="100%"></a><br>蓝衣青年</td>
     <td align="center" width="25%"><a href="./examples/history/fujimoto-later.png"><img src="./examples/history/fujimoto-later.png" alt="两个女孩吃重庆小面的黑白分镜" width="88%"></a><br>重庆小面</td>
     <td align="center" width="25%"><a href="./examples/history/akutami-later.jpg"><img src="./examples/history/akutami-later.jpg" alt="两人告别，一人转身走远" width="100%"></a><br>告别</td>
   </tr>

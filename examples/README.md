@@ -40,15 +40,15 @@
 
 ## 历史试画
 
-以下六张图选自《AI 漫画创作手记》的三组 Nano Banana 实验。它们记录了预设整理前的创作过程，没有配套的完整提示词。点击图片可查看大图。
+以下三组试画记录了人物造型和分镜的变化。除蓝衣青年的后期试画外，其余五张均选自《AI 漫画创作手记》。点击图片可查看大图。
 
-### 蓝色西装 · 彩稿试画
+### 蓝衣青年 · 彩稿试画
 
 画风参考　[荒木飞吕彦《黄金之风》彩稿](../.agents/skills/banana-lens/presets/araki-1998-color-manga.md)
 
-| 前期试画 | 后续试画 |
+| 前期试画 | 后期试画 |
 | :---: | :---: |
-| [![蓝色西装 · 彩稿试画，前期试画](./history/araki-early.jpg)](./history/araki-early.jpg) | [![蓝色西装 · 彩稿试画，后续试画](./history/araki-later.jpg)](./history/araki-later.jpg) |
+| [![蓝衣青年抬手扶眼镜](./history/araki-early.jpg)](./history/araki-early.jpg) | [![蓝衣青年竖起食指示意安静](./history/araki-later.jpg)](./history/araki-later.jpg) |
 
 ### 重庆小面 · 川渝番外
 
