@@ -57,4 +57,4 @@ BananaLens 是一个给 AI Agent 用的漫画创作技能。你用中文说出�
 
 ---
 
-[画风复刻流程](./.agents/skills/banana-lens/SKILL.md) · [七模块提示词模板](./.agents/skills/banana-lens/templates/prompt.md) · [安装说明](./docs/installation.md) · [命令行参考](./docs/cli.md)
+[漫画创作手记](./docs/manga-notes/README.md) · [画风复刻流程](./.agents/skills/banana-lens/SKILL.md) · [七模块提示词模板](./.agents/skills/banana-lens/templates/prompt.md) · [安装说明](./docs/installation.md) · [命令行参考](./docs/cli.md)
