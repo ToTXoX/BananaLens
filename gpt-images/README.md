@@ -1,6 +1,6 @@
 # GPT-Images 画风库
 
-[进入漫画画风库](https://lens.usdts.de/) · [返回首页](../README.md)
+<a data-site-url href="https://lens.usdts.de/">进入漫画画风库</a> · [返回首页](../README.md)
 
 ## 通用指南
 

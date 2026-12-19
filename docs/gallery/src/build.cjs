@@ -3,9 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const { loadCatalog, escapeHtml } = require('./catalog.cjs');
+const { resolveSiteUrl, updateSiteLinks } = require('./site-url.cjs');
 const root = path.resolve(__dirname, '../../..');
 const gallery = path.join(root, 'docs/gallery');
-const siteUrl = 'https://lens.usdts.de/';
+const siteUrl = resolveSiteUrl(root);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8').replace(/\r\n/g, '\n').trim();
 const modelIcons = {
   'GPT-Images': 'openai.svg',
@@ -24,6 +25,10 @@ const preset = slug => [...read('.agents/skills/banana-lens/presets/' + slug + '
 const example = name => read('examples/' + name + '/prompt.txt');
 const art = name => 'docs/gallery/images/' + name + '.webp';
 const {styles:gpt, guideNote, pages} = loadCatalog(path.join(root, 'gpt-images'));
+const home = path.join(root, 'README.md');
+const gptHome = path.join(root, 'gpt-images/README.md');
+pages.set(home, updateSiteLinks(fs.readFileSync(home, 'utf8'), siteUrl));
+pages.set(gptHome, updateSiteLinks(pages.get(gptHome), siteUrl));
 const [inoue] = preset('inoue-1995-bw-manga');
 const [daily, dailySample] = preset('yuri-daily');
 const [oda, , odaStory] = preset('oda-one-piece-2021-bw-manga');

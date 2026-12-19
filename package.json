@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node docs/gallery/src/build.cjs",
-    "test": "node --test docs/gallery/src/catalog.test.cjs"
+    "test": "node --test docs/gallery/src/catalog.test.cjs docs/gallery/src/site-url.test.cjs"
   },
   "devDependencies": {
     "sharp": "0.35.5",
