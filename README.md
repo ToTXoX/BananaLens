@@ -5,7 +5,7 @@
 <table width="100%">
   <tr>
     <td width="33%" align="center">
-      <a href="https://lens.usdts.de/"><img src="./gpt-images/naruto-retro-color/samples/井野.png" width="83%" alt="火影复古彩绘 · 井野整理高马尾"></a>
+      <a href="https://lens.usdts.de/"><img src="./gpt-images/naruto-retro-color/examples/井野.png" width="83%" alt="火影复古彩绘 · 井野整理高马尾"></a>
     </td>
     <td width="34%" align="center">
       <a href="./docs/installation.md"><img src="./examples/history/akutami-later.jpg" width="97%" alt="咒术回战黑白漫画 · 宿傩与里梅的告别"></a>

@@ -53,7 +53,7 @@ for (const item of catalog) {
       current = item;
       index = 0;
       $('#name').textContent = item.title;
-      $('#by').replaceChildren(item.artist + ' / ', modelLabel(item.model));
+      $('#by').replaceChildren([item.artist, item.category].filter(Boolean).join(' · ') + ' / ', modelLabel(item.model));
       displayPicture();
       $('#toast').classList.remove('active');
       detail.showModal();
@@ -69,7 +69,7 @@ function filter() {
   const category = $('#filters [aria-pressed=true]').dataset.filter;
   let count = 0;
   catalog.forEach((s, i) => {
-    const keywords = [s.title,s.artist,s.tags,s.model,...s.pictures.map(p => p.label)].join(' ');
+    const keywords = [s.title,s.artist,s.category,s.tags,s.model,...s.pictures.map(p => p.label)].join(' ');
     const visible = (!model || model === s.model) &&
       (category === 'all' || s.color === (category === 'color')) &&
       keywords.toLowerCase().includes(key);

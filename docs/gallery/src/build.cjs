@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
+const { loadCatalog, escapeHtml } = require('./catalog.cjs');
 const root = path.resolve(__dirname, '../../..');
 const gallery = path.join(root, 'docs/gallery');
 const siteUrl = 'https://lens.usdts.de/';
@@ -22,10 +23,7 @@ const preset = slug => [...read('.agents/skills/banana-lens/presets/' + slug + '
   .matchAll(/^\x60{3}text\n([\s\S]*?)^\x60{3}/gm)].map(match => match[1].trim());
 const example = name => read('examples/' + name + '/prompt.txt');
 const art = name => 'docs/gallery/images/' + name + '.webp';
-const base = 'gpt-images/naruto-retro-color/';
-const paper = 'gpt-images/paper-white-color/';
-const guideNote = read('gpt-images/guide.md').match(/^> (.+)$/m)[1];
-const ino = read(base + 'prompts/井野.txt');
+const {styles:gpt, guideNote, pages} = loadCatalog(path.join(root, 'gpt-images'));
 const [inoue] = preset('inoue-1995-bw-manga');
 const [daily, dailySample] = preset('yuri-daily');
 const [oda, , odaStory] = preset('oda-one-piece-2021-bw-manga');
@@ -36,26 +34,13 @@ const [fujimoto] = preset('fujimoto-look-back-bw-manga');
 const [akutami] = preset('akutami-raw-sketch-manga');
 const first = (text, count) => text.split('\n\n').slice(0, count).join('\n\n');
 const picture = (file, label, prompt) => ({file, label, prompt});
-const styles = [
-  {
-    title:'火影复古彩绘', artist:'岸本齐史 · 火影忍者', color:true, model:'GPT-Images',
-    tags:'单行本封面 · 墨线平涂', position:'50% 7%',
-    style:first(ino, 1) + '\n\n' + ino.slice(ino.indexOf('【极简背景】')),
-    pictures:['井野','春野樱','雏田2','纲手','红豆','夕日红','小南','照美冥','萨姆伊'].map(name =>
-      picture(base + 'samples/' + name + '.png', name === '雏田2' ? '日向雏田' : name, name === '井野' ? ino : undefined))
-  },
+const nano = [
   {
     title:'灌篮高手', artist:'井上雄彦', color:false, tags:'运动漫画 · 短排线',
     style:first(inoue, 3),
     pictures:[picture('examples/inoue-basketball/result.png','篮球少年',example('inoue-basketball')),
       picture('examples/inoue-cardigan/result.png','开衫少女',example('inoue-cardigan')),
       picture('examples/inoue-volleyball/result.png','女排扣球',example('inoue-volleyball'))]
-  },
-  {
-    title:'纸白轻彩漫', artist:'BananaLens', color:true, model:'GPT-Images',
-    tags:'五格短漫 · 人物平涂', position:'50% 0%',
-    style:read(paper + 'style.txt'),
-    pictures:[picture(paper + 'samples/helium.png', '更轻盈了 · Helium', read(paper + 'prompts/helium-en.txt'))]
   },
   {
     title:'百合轻日常', artist:'BananaLens', color:true, tags:'极细手绘线 · 纯色平涂',
@@ -91,15 +76,22 @@ const styles = [
   }
 ];
 
+// Interleave the two collections while keeping each collection's display order.
+const styles = [];
+for (let i = 0; i < Math.max(gpt.length, nano.length); i++) {
+  if (gpt[i]) styles.push(gpt[i]);
+  if (nano[i]) styles.push(nano[i]);
+}
+
 function markdown() {
   const sections = styles.map(item => [
     '<details>',
-    `<summary><strong>${item.title}</strong>　${item.tags}　·　<img src="./images/models/${modelIcons[item.model]}" width="18" height="18" alt=""> ${item.model}</summary>`,
+    `<summary><strong>${escapeHtml(item.title)}</strong>　${escapeHtml(item.tags)}　·　<img src="./images/models/${modelIcons[item.model]}" width="18" height="18" alt=""> ${item.model}</summary>`,
     '', '```text', item.style, '```', '', '</details>'
   ].join('\n'));
   return [
     '# 漫画画风库',
-    '[返回首页](../../README.md) · [GPT-Images 样图库](../../gpt-images/README.md) · [GPT-Images 提示词通用指南](../../gpt-images/guide.md)',
+    '[返回首页](../../README.md) · [GPT-Images 画风库与通用指南](../../gpt-images/README.md)',
     `[进入漫画画风库](${siteUrl})，选一张喜欢的样图，点击「复制画风」，或在「详情」里写好自己的画面内容再一起复制。`,
     '**直接复制文字**　展开下方的画风，复制代码块里的文字，粘贴到生图工具后补上人物、动作和场景。',
     ...sections,
@@ -108,11 +100,16 @@ function markdown() {
 }
 
 async function build() {
-  if (new Set(styles.map(s => s.title)).size !== styles.length) throw Error('画风名称重复');
+  const seen = new Set();
   for (const item of styles) {
     item.model ??= 'Nano Banana';
+    const key = item.model + '/' + item.title;
+    if (seen.has(key)) throw Error('画风名称重复 ' + key);
+    seen.add(key);
     if (!modelIcons[item.model]) throw Error('缺少模型图标 ' + item.model);
-    if (!item.style || /[{}]/.test(item.style)) throw Error('请检查画风段 ' + item.title);
+    if (!item.style || (item.model === 'Nano Banana' && /[{}]/.test(item.style))) {
+      throw Error('请检查画风段 ' + item.title);
+    }
     for (const image of item.pictures) {
       const source = path.join(root, image.file);
       const data = source.endsWith('.webp') ? fs.readFileSync(source) :
@@ -130,10 +127,15 @@ async function build() {
     .replace('/* GUIDE_NOTE */', () => JSON.stringify(guideNote).replaceAll('<', '\\u003c'))
     .replace('/* DATA */', () => JSON.stringify(styles).replaceAll('<', '\\u003c'))
     .replace('/* APP */', () => read('docs/gallery/src/page.js'));
+  for (const [file, content] of pages) {
+    if (fs.readFileSync(file, 'utf8') !== content) fs.writeFileSync(file,content);
+  }
   fs.writeFileSync(path.join(gallery,'README.md'), markdown());
   fs.writeFileSync(path.join(root,'docs/index.html'), html);
   fs.mkdirSync(path.join(root,'out'), {recursive:true});
   fs.writeFileSync(path.join(root,'out/BananaLens.html'), html);
+  fs.mkdirSync(path.join(root,'dist'), {recursive:true});
+  fs.writeFileSync(path.join(root,'dist/index.html'), html);
   console.log(styles.length + ' styles, ' + styles.flatMap(s => s.pictures).length + ' samples, ' +
     (Buffer.byteLength(html)/1048576).toFixed(2) + ' MiB');
 }

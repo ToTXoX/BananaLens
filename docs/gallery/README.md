@@ -1,6 +1,6 @@
 # 漫画画风库
 
-[返回首页](../../README.md) · [GPT-Images 样图库](../../gpt-images/README.md) · [GPT-Images 提示词通用指南](../../gpt-images/guide.md)
+[返回首页](../../README.md) · [GPT-Images 画风库与通用指南](../../gpt-images/README.md)
 
 [进入漫画画风库](https://lens.usdts.de/)，选一张喜欢的样图，点击「复制画风」，或在「详情」里写好自己的画面内容再一起复制。
 

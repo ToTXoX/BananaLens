@@ -1,40 +1,52 @@
-# 火影复古彩绘漫画风格
+---
+name: 火影复古彩绘
+category: 插画
+tags: [单行本封面, 墨线平涂]
+cover: 井野.png
+artist: 岸本齐史 · 火影忍者
+position: 50% 7%
+labels:
+  井野.png: 山中井野
+  雏田.png: 日向雏田
+  红豆.png: 御手洗红豆
+---
 
-[GPT-Images 生图提示词库](../README.md) · [井野提示词原文](./prompts/井野.txt) · [通用模板](./template.txt)
+# 火影复古彩绘
 
 **5:8 竖版单人画报**。G 笔与圆笔勾出有粗细变化的黑线，衣褶深处压实黑，颜色平铺，亮部直接露出纸白。背景留白，画面无字。
 
-## 山中井野 · 整理高马尾
+封面里，井野咬着一根细黑发圈，双手在脑后收拢马尾。两肘向外撑开，发梢与紫色裙片一起偏向画面左侧。
 
-井野咬着一根细黑发圈，双手在脑后收拢马尾。两肘向外撑开，发梢与紫色裙片一起偏向画面左侧。
+<!-- gallery:start -->
 
-打开[井野完整提示词](./prompts/井野.txt)即可复制原稿。换人物或动作时，打开[通用模板](./template.txt)，替换花括号内的内容，保留开头的画法和末尾的白底要求。
+[返回 GPT-Images 画风库](../README.md) · [复用画风](./style.txt)
 
-<details>
-<summary>查看井野原稿的七模块拆解</summary>
+~~~text
+5:8竖版，日本《周刊少年Jump》岸本齐史《火影忍者》原版单行本漫画封面插画。
+手绘G笔与圆笔黑色墨线，线条干脆锐利、粗细自然，衣褶深处与暗面压入实黑墨块；简洁干爽的平涂上色，大面积直接保留带轻微纸纹的原稿白底作亮部，整体呈现早期纸质单行本封面的朴素印刷质感。背景完全不上色，大面积纯白留白。
 
-| 模块 | 原稿要点 |
-| --- | --- |
-| 画风 | 早期纸质单行本彩色封面。黑墨线主导形体，平涂色块，硬边暗面，纸白留亮。 |
-| 人物 | 疾风传时期的山中井野。浅黄高马尾，斜刘海遮住右眼，左眼浅蓝。紫色立领上衣和分片围裙，黑色短裤与网格护臂。 |
-| 场景 | 纯白纸底，省去地面线、布景与速度线。 |
-| 动作 | 嘴唇轻咬细黑发圈，双手在脑后收拢马尾，双肘向外展开，目光斜瞥镜头。 |
-| 构图 | 平视，从大腿中部裁到头顶上方。人物居中略偏左，约占画高 85%，发梢与裙片偏向画面左侧。 |
-| 文字 | 无书名、标志、文字、边框或水印。 |
-| 输出 | 单幅彩色插画，5:8 竖版。 |
-
-</details>
+【极简背景】
+背景完全不上色、无光影渲染与速度线，保持大面积干净纯白留白，无需地面线与任何道具，仅凭人物利落的外轮廓墨线与发丝朝向撑起画面节奏。纯净画面，无书名logo、无文字、无边框、无水印。
+~~~
 
 ## 样图
 
-点击图片查看原尺寸。井野有对应的用户提示词原文，其余八张仅作画风和构图参考。
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="./examples/井野.png"><img src="./examples/井野.png" width="210" alt="山中井野"></a><br><strong>山中井野</strong><br><a href="./examples/井野.txt">示例原文</a></td>
+    <td align="center" valign="top"><a href="./examples/雏田.png"><img src="./examples/雏田.png" width="210" alt="日向雏田"></a><br><strong>日向雏田</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/春野樱.png"><img src="./examples/春野樱.png" width="210" alt="春野樱"></a><br><strong>春野樱</strong><br>仅供参考</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="./examples/纲手.png"><img src="./examples/纲手.png" width="210" alt="纲手"></a><br><strong>纲手</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/红豆.png"><img src="./examples/红豆.png" width="210" alt="御手洗红豆"></a><br><strong>御手洗红豆</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/萨姆伊.png"><img src="./examples/萨姆伊.png" width="210" alt="萨姆伊"></a><br><strong>萨姆伊</strong><br>仅供参考</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="./examples/夕日红.png"><img src="./examples/夕日红.png" width="210" alt="夕日红"></a><br><strong>夕日红</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/小南.png"><img src="./examples/小南.png" width="210" alt="小南"></a><br><strong>小南</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/照美冥.png"><img src="./examples/照美冥.png" width="210" alt="照美冥"></a><br><strong>照美冥</strong><br>仅供参考</td>
+  </tr>
+</table>
 
-| 山中井野 | 春野樱 | 日向雏田 |
-| :---: | :---: | :---: |
-| [![山中井野](./samples/井野.png)](./samples/井野.png) | [![春野樱](./samples/春野樱.png)](./samples/春野樱.png) | [![日向雏田](./samples/雏田2.png)](./samples/雏田2.png) |
-| **纲手** | **御手洗红豆** | **夕日红** |
-| [![纲手](./samples/纲手.png)](./samples/纲手.png) | [![御手洗红豆](./samples/红豆.png)](./samples/红豆.png) | [![夕日红](./samples/夕日红.png)](./samples/夕日红.png) |
-| **小南** | **照美冥** | **萨姆伊** |
-| [![小南](./samples/小南.png)](./samples/小南.png) | [![照美冥](./samples/照美冥.png)](./samples/照美冥.png) | [![萨姆伊](./samples/萨姆伊.png)](./samples/萨姆伊.png) |
-
-样图取自用户提供的「火影」目录顶层，保留原文件名和原图。通用模板从井野原文提取，尚未重新生图验证。
+<!-- gallery:end -->
