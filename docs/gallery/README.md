@@ -7,7 +7,7 @@
 **直接复制文字**　展开下方的画风，复制代码块里的文字，粘贴到生图工具后补上人物、动作和场景。
 
 <details>
-<summary><strong>火影复古彩绘</strong>　单行本封面 · 墨线平涂　·　GPT-Images</summary>
+<summary><strong>火影复古彩绘</strong>　单行本封面 · 墨线平涂　·　<img src="./images/models/openai.svg" width="18" height="18" alt=""> GPT-Images</summary>
 
 ```text
 5:8竖版，日本《周刊少年Jump》岸本齐史《火影忍者》原版单行本漫画封面插画。
@@ -20,7 +20,7 @@
 </details>
 
 <details>
-<summary><strong>灌篮高手</strong>　运动漫画 · 短排线　·　Nano Banana</summary>
+<summary><strong>灌篮高手</strong>　运动漫画 · 短排线　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 Pure 1-bit black-and-white 1995 Japanese shonen manga interior page drawing in Takehiko Inoue's mid-1990s Slam Dunk manga ink style, rendered strictly in crisp solid pitch-black G-pen ink on a completely pure, uniform stark white (#FFFFFF) background with zero paper tint, zero vignette, and zero gray wash.
@@ -33,7 +33,7 @@ Strict Monochrome Contrast: Pure stark black ink and pure flat white paper only;
 </details>
 
 <details>
-<summary><strong>纸白轻彩漫</strong>　五格短漫 · 人物平涂　·　GPT-Images</summary>
+<summary><strong>纸白轻彩漫</strong>　五格短漫 · 人物平涂　·　<img src="./images/models/openai.svg" width="18" height="18" alt=""> GPT-Images</summary>
 
 ```text
 日式手绘短漫，深棕墨线勾格框，细笔画人物。人物平涂哑光色块，发丝和眼睛的亮处留出纸白。背景只用几笔线勾出必要的景物，保留白纸的细微纹理。
@@ -42,7 +42,7 @@ Strict Monochrome Contrast: Pure stark black ink and pure flat white paper only;
 </details>
 
 <details>
-<summary><strong>百合轻日常</strong>　极细手绘线 · 纯色平涂　·　Nano Banana</summary>
+<summary><strong>百合轻日常</strong>　极细手绘线 · 纯色平涂　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 画一张 16:9 横幅彩色漫画特写，无边框。纯白背景。日常短漫里随手画下的一格。用极细的黑色笔尖轻轻徒手勾一遍，脸颊、肩头和袖口的外轮廓也像发丝一样细。长弧线略有手抖，转折处轻按一下，随即提笔，线尾细到断掉。发丝几笔长线一带而过，偶尔岔出一根，脸边和衣褶有些地方自然断开。只把上眼皮压黑。上色只做一步，在线稿下面用油漆桶填入纯色就完稿。整头头发共用一种颜色，发束的前后全靠细线交代。皮肤、嘴里、衣袖也各填一种颜色。
@@ -51,7 +51,7 @@ Strict Monochrome Contrast: Pure stark black ink and pure flat white paper only;
 </details>
 
 <details>
-<summary><strong>黄金之风</strong>　波普彩稿 · 大块重墨　·　Nano Banana</summary>
+<summary><strong>黄金之风</strong>　波普彩稿 · 大块重墨　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 Authentic 1998 Weekly Shonen Jump manga scan in Hirohiko Araki's late-1990s hand-inked G-pen style, colored strictly like an official Shueisha high-contrast pop-art comic page where raw analog black-and-white Japanese ink linework dominates 70% of the visual structure and sits strictly on top of flat printed color.
@@ -64,7 +64,7 @@ High-Contrast Print Coloring: Loud, vivid 1990s pop-art comic palette—vivid co
 </details>
 
 <details>
-<summary><strong>海贼王</strong>　周刊黑白 · 夸张表情　·　Nano Banana</summary>
+<summary><strong>海贼王</strong>　周刊黑白 · 夸张表情　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 【画风】
@@ -76,7 +76,7 @@ High-Contrast Print Coloring: Loud, vivid 1990s pop-art comic palette—vivid co
 </details>
 
 <details>
-<summary><strong>SQ 淡彩日常</strong>　有色细线 · 背景白描　·　Nano Banana</summary>
+<summary><strong>SQ 淡彩日常</strong>　有色细线 · 背景白描　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 画一格 16:9 横幅彩色漫画，无边框。取幕星社坛九《SQ 从你的名字开始》第一卷封面的人物画法，画成日常短漫里随手画下的一格。身形清瘦修长，肩颈舒展，手指细长。脸颊往下用两段稍直的线收成略钝的下巴。眼鼻之间留足距离，鼻梁一笔斜下，嘴画得稍宽，两边嘴角略有高低。眼形各异，瞳仁只点一笔浅色。
@@ -91,7 +91,7 @@ High-Contrast Print Coloring: Loud, vivid 1990s pop-art comic palette—vivid co
 </details>
 
 <details>
-<summary><strong>火影黑白内页</strong>　少年漫画 · 细线与实黑　·　Nano Banana</summary>
+<summary><strong>火影黑白内页</strong>　少年漫画 · 细线与实黑　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 Pure 1-bit black-and-white 2009 Weekly Shonen Jump manga interior page in Masashi Kishimoto's original NARUTO manga penmanship, tankobon volumes 42–46, 岸本斉史『NARUTO -ナルト-』第二部の本編の作画。Pure solid black G-pen ink on flat pure white (#FFFFFF) paper. This is a page from the middle of a chapter.
@@ -102,7 +102,7 @@ Confident economical ink drawing. A long fine pen pull from the cheek breaks ang
 </details>
 
 <details>
-<summary><strong>蓦然回首</strong>　生活分镜 · 松动断线　·　Nano Banana</summary>
+<summary><strong>蓦然回首</strong>　生活分镜 · 松动断线　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 Black-and-white interior manga drawing in Tatsuki Fujimoto's 2021 Look Back (藤本タツキ『ルックバック』) style. A quiet, candid moment observed at eye level. Loose, economical ink contours shift from short straight runs to shallow curves, pressing down at overlaps and lifting early into white paper. A few quick uneven diagonal strokes describe tension in cloth. Group dark hair into solid black shapes with irregular tapering ends and a few narrow white gaps. Keep cheeks and light fabric mostly paper-white. Use a small patch of flat screentone only where a shadow needs it.
@@ -113,7 +113,7 @@ Small, understated features. Let the upper lid briefly flatten and turn, merging
 </details>
 
 <details>
-<summary><strong>咒术回战</strong>　黑白草稿 · 枯笔飞白　·　Nano Banana</summary>
+<summary><strong>咒术回战</strong>　黑白草稿 · 枯笔飞白　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text
 Authentic high-contrast black-and-white Japanese dark shonen manga manuscript page by Gege Akutami (Jujutsu Kaisen late-arc 237 style), executed as a raw, energetic, intentionally unpolished hand-drawn ink sketch on stark white paper.

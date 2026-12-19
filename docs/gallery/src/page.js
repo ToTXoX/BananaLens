@@ -25,23 +25,35 @@ async function copyText(value, message) {
   timer = setTimeout(() => toast.classList.remove('active'), 2100);
 }
 
+function modelLabel(model, element = document.createElement('span')) {
+  element.dataset.model = model;
+  element.textContent = model;
+  return element;
+}
+
+for (const model of new Set(catalog.map(item => item.model))) {
+  const button = modelLabel(model, document.createElement('button'));
+  button.setAttribute('aria-pressed', 'false');
+  $('#model').append(button);
+}
+
 for (const item of catalog) {
   const card = $('#card').content.firstElementChild.cloneNode(true);
   const img = card.querySelector('img');
   img.src = item.pictures[0].src;
   img.style.objectPosition = item.position || 'center';
   img.alt = item.title + ' · ' + item.pictures[0].label;
-  card.querySelector('.badge').textContent = item.model;
+  modelLabel(item.model, card.querySelector('.badge'));
   card.querySelector('h2').textContent = item.title;
   card.querySelector('p').textContent = item.artist.split(' · ')[0] + '  /  ' + item.tags;
   card.querySelector('.primary').onclick = () => copyText(item.style, '已复制「' + item.title + '」画风');
   for (const btn of card.querySelectorAll('.details,.preview')) {
-    btn.setAttribute('aria-label', '查看' + item.title + '详情');
+    btn.setAttribute('aria-label', '查看' + item.title + '详情，' + item.model);
     btn.onclick = () => {
       current = item;
       index = 0;
       $('#name').textContent = item.title;
-      $('#by').textContent = item.artist + '  /  ' + item.model;
+      $('#by').replaceChildren(item.artist + ' / ', modelLabel(item.model));
       displayPicture();
       $('#toast').classList.remove('active');
       detail.showModal();
@@ -53,7 +65,7 @@ for (const item of catalog) {
 
 function filter() {
   const key = $('#query').value.trim().toLowerCase();
-  const model = $('#model').value;
+  const model = $('#model [aria-pressed=true]').dataset.model;
   const category = $('#filters [aria-pressed=true]').dataset.filter;
   let count = 0;
   catalog.forEach((s, i) => {
@@ -67,15 +79,21 @@ function filter() {
   $('#count').textContent = count + ' 款画风';
   $('#empty').hidden = count !== 0;
 }
-$('#query').oninput = $('#model').onchange = filter;
-$('#filters').onclick = event => {
-  if (!event.target.matches('button')) return;
-  for (const button of $('#filters').children) button.setAttribute('aria-pressed', button === event.target);
-  filter();
-};
+$('#query').oninput = filter;
+function selectButton(button) {
+  for (const sibling of button.parentElement.children) sibling.setAttribute('aria-pressed', sibling === button);
+}
+for (const button of document.querySelectorAll('#filters button, #model button')) {
+  button.onclick = () => {
+    selectButton(button);
+    filter();
+  };
+}
 $('#empty button').onclick = () => {
-  $('#query').value = $('#model').value = '';
-  $('#filters button').click();
+  $('#query').value = '';
+  selectButton($('#model button'));
+  selectButton($('#filters button'));
+  filter();
 };
 filter();
 

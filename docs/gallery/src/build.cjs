@@ -6,6 +6,18 @@ const root = path.resolve(__dirname, '../../..');
 const gallery = path.join(root, 'docs/gallery');
 const siteUrl = 'https://lens.usdts.de/';
 const read = name => fs.readFileSync(path.join(root, name), 'utf8').replace(/\r\n/g, '\n').trim();
+const modelIcons = {
+  'GPT-Images': 'openai.svg',
+  'Nano Banana': 'nanobanana-color.svg'
+};
+
+function iconStyles() {
+  return Object.entries(modelIcons).map(([name, file]) => {
+    const svg = read('docs/gallery/images/models/' + file);
+    const url = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+    return `[data-model="${name}"]::before{background-image:url("${url}")}`;
+  }).join('\n');
+}
 const preset = slug => [...read('.agents/skills/banana-lens/presets/' + slug + '.md')
   .matchAll(/^\x60{3}text\n([\s\S]*?)^\x60{3}/gm)].map(match => match[1].trim());
 const example = name => read('examples/' + name + '/prompt.txt');
@@ -82,7 +94,7 @@ const styles = [
 function markdown() {
   const sections = styles.map(item => [
     '<details>',
-    '<summary><strong>' + item.title + '</strong>　' + item.tags + '　·　' + item.model + '</summary>',
+    `<summary><strong>${item.title}</strong>　${item.tags}　·　<img src="./images/models/${modelIcons[item.model]}" width="18" height="18" alt=""> ${item.model}</summary>`,
     '', '```text', item.style, '```', '', '</details>'
   ].join('\n'));
   return [
@@ -99,6 +111,7 @@ async function build() {
   if (new Set(styles.map(s => s.title)).size !== styles.length) throw Error('画风名称重复');
   for (const item of styles) {
     item.model ??= 'Nano Banana';
+    if (!modelIcons[item.model]) throw Error('缺少模型图标 ' + item.model);
     if (!item.style || /[{}]/.test(item.style)) throw Error('请检查画风段 ' + item.title);
     for (const image of item.pictures) {
       const source = path.join(root, image.file);
@@ -111,7 +124,9 @@ async function build() {
   }
   const html = read('docs/gallery/src/page.html')
     .replaceAll('{{SITE_URL}}', siteUrl)
-    .replace('/* CSS */', () => read('docs/gallery/src/page.css'))
+    .replace('/* CSS */', () => read('docs/gallery/src/page.css') + '\n' + iconStyles())
+    .replace('<!-- ICON_LICENSE -->', () => '<!-- Model icons: https://github.com/lobehub/lobe-icons\n' +
+      read('docs/gallery/images/models/LICENSE') + '\n-->')
     .replace('/* GUIDE_NOTE */', () => JSON.stringify(guideNote).replaceAll('<', '\\u003c'))
     .replace('/* DATA */', () => JSON.stringify(styles).replaceAll('<', '\\u003c'))
     .replace('/* APP */', () => read('docs/gallery/src/page.js'));

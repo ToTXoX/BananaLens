@@ -8,13 +8,36 @@
 <meta name="description" content="浏览 GPT-Images 和 Nano Banana 漫画样图，复制画风提示词，查看生成样图时使用的完整原文。">
 <meta property="og:url" content="https://lens.usdts.de/">
 <meta property="og:title" content="BananaLens · 漫画画风库">
+<!-- Model icons: https://github.com/lobehub/lobe-icons
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <style>*{box-sizing:border-box}
 :root{--ink:#191915;--sun:#ffda32;--muted:#656560;--paper:#f8f8f4;--line:#d7d7cf}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 a,button{cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700}
 button{border:0;background:none;padding:0}
-button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3474d3;outline-offset:2px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3474d3;outline-offset:2px}
 [hidden]{display:none!important}
 h1,h2,p,pre{margin:0}
 .icon{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -39,14 +62,24 @@ h1 svg{width:.72em;position:absolute;right:-.86em;top:0;transform:rotate(5deg)}
 #filters,.actions,#modes{display:flex;gap:10px}
 #filters button{border:1px solid #c9c9bf;border-radius:32px;min-width:78px;padding:6px 18px;background:white;font-size:14px}
 #filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-#filters button:hover,select:hover{border-color:var(--ink)}
+#filters button:hover{border-color:var(--ink)}
 .meta{gap:16px;font-size:14px;color:var(--muted)}
-select{padding:6px 10px;background:white;color:var(--ink);border:1px solid #c9c9bf;border-radius:8px;cursor:pointer}
+#model{display:flex;gap:3px;background:white;padding:3px;border:1px solid #c9c9bf;border-radius:10px;color:var(--ink)}
+#model button{padding:5px 11px;border-radius:6px;min-height:33px;font-size:14px;white-space:nowrap}
+#model button[aria-pressed=false]:hover{background:var(--paper)}
+#model [aria-pressed=true]{background:var(--model-bg,var(--ink));box-shadow:inset 0 0 0 1px var(--ink)}
+#model [data-model=""][aria-pressed=true]{color:white;background:var(--ink)}
+[data-model="GPT-Images"]{--model-bg:#d6f6ec}
+[data-model="Nano Banana"]{--model-bg:#fff4c6}
+[data-model]:not([data-model=""]){display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle}
+[data-model]:not([data-model=""])::before{content:"";width:18px;height:18px;background-size:contain;background-repeat:no-repeat;flex:none}
+[data-model="Nano Banana"]::before{transform:scale(1.15);filter:drop-shadow(0 .6px .4px #86531299)}
 #grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
 article{border:1.65px solid var(--ink);border-radius:13px;overflow:hidden;background:white;box-shadow:2px 3px 0 var(--ink);transition:transform .17s,box-shadow .17s}
 .preview{width:100%;position:relative;display:block;aspect-ratio:1.29;overflow:hidden;border-bottom:1.5px solid var(--ink)}
 .preview img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
-.badge{position:absolute;left:12px;bottom:11px;background:white;border:1px solid var(--ink);border-radius:5px;padding:4px 8px;font:700 11px/1.2 Arial,sans-serif}
+.badge,#by [data-model]{background:var(--model-bg);color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:4px 8px;font:700 12px/1.2 Arial,sans-serif}
+.badge{position:absolute;left:12px;bottom:11px}
 .caption{padding:16px}
 h2{font-size:21px;font-weight:900;letter-spacing:-.5px;line-height:1.4}
 .caption p,#by,#note,#help p,#manual p{color:var(--muted);font-size:14px}
@@ -85,7 +118,7 @@ blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--sun);back
 .pager button{width:41px;height:36px;font-size:20px;border:1px solid;border-radius:8px;background:white}
 .editor{display:flex;flex-direction:column;padding:32px;min-width:0;min-height:0}
 .editor h2{font-size:26px;padding-right:28px}
-#by{margin-top:5px}
+#by{margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #modes{gap:22px;border-bottom:1px solid var(--line);margin:15px 0 10px}
 #modes button{padding:7px 0;border-bottom:4px solid transparent;color:var(--muted)}
 #modes [aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
@@ -107,12 +140,17 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   .editor{padding:22px}
 }
 @media(max-height:680px){.editor{padding:16px 22px}#modes{margin-top:4px}#subject{height:64px}}
+@media(max-width:790px){#count{display:none}}
 @media(max-width:700px){
   header .wrap{height:63px}.brand{font-size:23px;gap:4px;letter-spacing:-1.3px}.brand svg{width:35px}
   nav{gap:10px;font-size:13px}nav a{padding-left:10px}nav .icon{display:none}
-  .intro p{font-size:14px}#count{display:none}#filters{gap:6px}
+  .intro p{font-size:14px}#filters{gap:6px}
   #filters button{min-width:0;padding:6px 13px}
-  .toolbar{margin-bottom:14px}select{max-width:120px}
+  .toolbar{margin-bottom:14px;flex-direction:column;gap:10px;align-items:flex-start}
+  .meta{width:100%}
+  #model{width:100%}
+  #model button{flex:auto;padding:5px 3px;font-size:13px}
+  #by [data-model]{padding:2px 6px}
   .split{display:flex;flex-direction:column;height:92dvh;min-height:600px}
   .gallery{flex:none;padding:10px;border:0}
   #zoom{width:100%;height:clamp(112px,24dvh,255px);flex:none}
@@ -133,7 +171,9 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   #note{font-size:12px}
 }
 @media(max-width:580px){#grid{grid-template-columns:1fr;gap:20px}.caption{padding:14px 16px}.caption p{margin-bottom:12px}.preview{aspect-ratio:1.5}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-model="GPT-Images"]::before{background-image:url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPg==")}
+[data-model="Nano Banana"]::before{background-image:url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPk5hbm9CYW5hbmE8L3RpdGxlPjxwYXRoIGQ9Ik0xLjUgMTkuODI0YzAtLjU0OC40NDQtLjk5Mi45OTEtLjk5MmguNzQ0YS45OTEuOTkxIDAgMDEwIDEuOTgzSDIuNDlhLjk5MS45OTEgMCAwMS0uOTkxLS45OTF6IiBmaWxsPSIjRjNBRDYxIj48L3BhdGg+PHBhdGggZD0iTTE0LjgzNyAxMy41aDcuMDc2Yy41MjIgMCAuNzg0LS42NTcuNDEzLTEuMDQ0bC0xLjYzNC0xLjcwNGEzLjE4MyAzLjE4MyAwIDAwLTQuNjM2IDBsLTEuNjMzIDEuNzA0Yy0uMzcuMzg1LS4xMDcgMS4wNDQuNDE0IDEuMDQ0ek0zLjU4NyAxMy41aDcuMDc2Yy41MjEgMCAuNzg0LS42NTkuNDE0LTEuMDQ0bC0xLjYzNS0xLjcwNGEzLjE4MyAzLjE4MyAwIDAwLTQuNjM2IDBsLTEuNjMzIDEuNzA0Yy0uMzcuMzg1LS4xMDcgMS4wNDQuNDE0IDEuMDQ0eiIgZmlsbD0iI0Y5QzIzQyI+PC9wYXRoPjxwYXRoIGQ9Ik0xMi41MjUgMS41MjFjMy42OS0uNTMgNS45NyA4LjkyMyA0LjMwOSAxMi43NDQtMS42NjIgMy44Mi01LjI0OCA0LjY1Ny05LjA1MyA2LjE1MmEzLjQ5IDMuNDkgMCAwMS0xLjI3OS4yNDRjLTEuNDQzIDAtMi4yMjcgMS4xODctMi43NzQtLjI4Mi0uNzA3LTEuOS4yMi00LjAzMSAyLjA2OS00Ljc1NyAyLjAxNC0uNzkgMy4wODQtMi4zMDggMy44OS00LjM2NC44Mi0yLjA5Ni44NzctMi45NTYuODczLTUuMjQxLS4wMDMtMS44MjctLjEyMy00LjE5NSAxLjk2NS00LjQ5NnoiIGZpbGw9IiNGRUVGQzIiPjwvcGF0aD48cGF0aCBkPSJNMTYuODM0IDE0LjI2NGwtNy4wOTUtMy4yNTdjLS44MTUgMS44NzMtMi4yOSAzLjMwOC00LjE1NiA0LjA0My0yLjE2Ljg0OC0zLjYwNSAzLjE3MS0yLjQyMiA1LjU0IDIuMzY0IDQuNzI3IDEzLjY3My0uMDUgMTMuNjczLTYuMzI1eiIgZmlsbD0iI0ZDRDUzRiI+PC9wYXRoPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEzLjY4IDEyLjM2MmMuMjk2LjA5NC40Ni40MS4zNjUuNzA3LTEuNDg2IDQuNjUtNS44MTggNi43OTgtOS42ODkgNi45OTdhLjU2Mi41NjIgMCAxMS0uMDU3LTEuMTI0YzMuNTUzLS4xODIgNy4zNzItMi4xMzggOC42NzQtNi4yMTZhLjU2Mi41NjIgMCAwMS43MDctLjM2NHoiIGZpbGw9IiNGOUMyM0MiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjxwYXRoIGQ9Ik0xNy40MyAxOS44NWwtNy42NDgtOC44MzVoNi43NTNjMS41OTUuMDggMi44NDYgMS40MzMgMi44NDYgMy4wNzN2NS42NjRjMCAuOTk3LS44OTggMS4zMDItMS45NS4wOTh6IiBmaWxsPSIjRkZGNDc4Ij48L3BhdGg+PC9zdmc+")}</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -172,7 +212,9 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
       <button aria-pressed="false" data-filter="mono">黑白</button>
     </div>
     <div class="meta"><span id="count" role="status"></span>
-      <select id="model" aria-label="按生图模型筛选"><option value="">全部模型</option><option>GPT-Images</option><option>Nano Banana</option></select>
+      <div id="model" aria-label="按生图模型筛选" role="group">
+        <button aria-pressed="true" data-model="">全部模型</button>
+      </div>
     </div>
   </div>
   <section id="grid" aria-label="画风列表"></section>
@@ -263,23 +305,35 @@ async function copyText(value, message) {
   timer = setTimeout(() => toast.classList.remove('active'), 2100);
 }
 
+function modelLabel(model, element = document.createElement('span')) {
+  element.dataset.model = model;
+  element.textContent = model;
+  return element;
+}
+
+for (const model of new Set(catalog.map(item => item.model))) {
+  const button = modelLabel(model, document.createElement('button'));
+  button.setAttribute('aria-pressed', 'false');
+  $('#model').append(button);
+}
+
 for (const item of catalog) {
   const card = $('#card').content.firstElementChild.cloneNode(true);
   const img = card.querySelector('img');
   img.src = item.pictures[0].src;
   img.style.objectPosition = item.position || 'center';
   img.alt = item.title + ' · ' + item.pictures[0].label;
-  card.querySelector('.badge').textContent = item.model;
+  modelLabel(item.model, card.querySelector('.badge'));
   card.querySelector('h2').textContent = item.title;
   card.querySelector('p').textContent = item.artist.split(' · ')[0] + '  /  ' + item.tags;
   card.querySelector('.primary').onclick = () => copyText(item.style, '已复制「' + item.title + '」画风');
   for (const btn of card.querySelectorAll('.details,.preview')) {
-    btn.setAttribute('aria-label', '查看' + item.title + '详情');
+    btn.setAttribute('aria-label', '查看' + item.title + '详情，' + item.model);
     btn.onclick = () => {
       current = item;
       index = 0;
       $('#name').textContent = item.title;
-      $('#by').textContent = item.artist + '  /  ' + item.model;
+      $('#by').replaceChildren(item.artist + ' / ', modelLabel(item.model));
       displayPicture();
       $('#toast').classList.remove('active');
       detail.showModal();
@@ -291,7 +345,7 @@ for (const item of catalog) {
 
 function filter() {
   const key = $('#query').value.trim().toLowerCase();
-  const model = $('#model').value;
+  const model = $('#model [aria-pressed=true]').dataset.model;
   const category = $('#filters [aria-pressed=true]').dataset.filter;
   let count = 0;
   catalog.forEach((s, i) => {
@@ -305,15 +359,21 @@ function filter() {
   $('#count').textContent = count + ' 款画风';
   $('#empty').hidden = count !== 0;
 }
-$('#query').oninput = $('#model').onchange = filter;
-$('#filters').onclick = event => {
-  if (!event.target.matches('button')) return;
-  for (const button of $('#filters').children) button.setAttribute('aria-pressed', button === event.target);
-  filter();
-};
+$('#query').oninput = filter;
+function selectButton(button) {
+  for (const sibling of button.parentElement.children) sibling.setAttribute('aria-pressed', sibling === button);
+}
+for (const button of document.querySelectorAll('#filters button, #model button')) {
+  button.onclick = () => {
+    selectButton(button);
+    filter();
+  };
+}
 $('#empty button').onclick = () => {
-  $('#query').value = $('#model').value = '';
-  $('#filters button').click();
+  $('#query').value = '';
+  selectButton($('#model button'));
+  selectButton($('#filters button'));
+  filter();
 };
 filter();
 

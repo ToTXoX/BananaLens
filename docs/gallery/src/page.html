@@ -8,6 +8,7 @@
 <meta name="description" content="浏览 GPT-Images 和 Nano Banana 漫画样图，复制画风提示词，查看生成样图时使用的完整原文。">
 <meta property="og:url" content="{{SITE_URL}}">
 <meta property="og:title" content="BananaLens · 漫画画风库">
+<!-- ICON_LICENSE -->
 <style>/* CSS */</style>
 </head>
 <body>
@@ -47,7 +48,9 @@
       <button aria-pressed="false" data-filter="mono">黑白</button>
     </div>
     <div class="meta"><span id="count" role="status"></span>
-      <select id="model" aria-label="按生图模型筛选"><option value="">全部模型</option><option>GPT-Images</option><option>Nano Banana</option></select>
+      <div id="model" aria-label="按生图模型筛选" role="group">
+        <button aria-pressed="true" data-model="">全部模型</button>
+      </div>
     </div>
   </div>
   <section id="grid" aria-label="画风列表"></section>

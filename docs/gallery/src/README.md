@@ -22,3 +22,4 @@ node docs/gallery/src/build.cjs
 - 「示例原文」只收录生成对应样图的完整提示词。网页「怎么用」里的说明取自 [GPT-Images 提示词通用指南](../../../gpt-images/guide.md)的引用段落。
 - 卡片上的画风段供换题材使用，部分省略了人物和构图要求。示例原文保留原稿。网页使用 WebP 预览图，原图仍在各自的样例目录中。
 - 本目录的 `page.html` 是构建模板。构建脚本将样图、样式和交互脚本写入网站首页，不会自动发布。
+- 模型图标取自 Lobe Icons 的 [OpenAI](https://lobehub.com/icons/openai) 和 [Nano Banana](https://lobehub.com/icons/nanobanana)。SVG 和 [MIT 许可](../images/models/LICENSE) 随网站内嵌。新增模型时在 `build.cjs` 的 `modelIcons` 中登记文件名。
