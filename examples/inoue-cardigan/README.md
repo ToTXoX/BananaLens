@@ -1,6 +1,6 @@
 # 开衫少女 · 白底肖像
 
-[实验画廊](../README.md) · [七模块提示词](./prompt.md) · [原始提示词](./prompt.txt) · [原图](./result.png)
+[创作实验室](../README.md) · [七模块提示词](./prompt.md) · [原始提示词](./prompt.txt) · [原图](./result.png)
 
 **你只需要对 Agent 说**
 

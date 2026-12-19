@@ -1,12 +1,19 @@
-# 实验画廊
+# 创作实验室
 
-[返回首页](../README.md) · [七模块模板](../.agents/skills/banana-lens/templates/prompt.md)
+[返回首页](../README.md) · [漫画创作手记](../docs/manga-notes/README.md) · [七模块模板](../.agents/skills/banana-lens/templates/prompt.md)
 
-这里展示的是用 Nano Banana 生成的实验图。作者和作品名用于说明画风参考。
+从一个画面问题开始，看看调整提示词之后，人物和分镜发生了什么变化。
 
-前五张是 Nano Banana 3 的纯文字实验，附有原始提示词和七模块拆解。另有[三组历史试画](#历史试画)，可以并排比较改稿前后的效果。
+| 想研究什么 | 从这里看起 |
+| --- | --- |
+| 五格漫画的分镜和对白怎么写？ | [纸白轻彩漫 · Helium 样图与实测原文](../gpt-images/paper-white-color/README.md) |
+| 同一个动作，线条轻一点会怎样？ | [百合轻日常 · 两版牵手拌嘴](./yuri-daily/README.md) |
+| 怎么把读者的目光引到关键一格？ | [外滩合影 · 两版分镜](#外滩合影) |
+| 换人物、换球场，画风还能一致吗？ | [从单人特写到比赛跨页](#从单人特写到比赛跨页) |
+| 人物造型、表情和留白怎么改？ | [三组历史试画](#历史试画) |
+| 怎么从一张主图发展成一页短漫？ | [办公室与《就？》的创作手记](../docs/manga-notes/README.md) |
 
-## 外滩合影 · 同一个故事，两版分镜
+## 外滩合影
 
 画风参考　[岸本齐史《火影忍者》第二部](../.agents/skills/banana-lens/presets/kishimoto-2009-bw-manga.md)
 
@@ -34,7 +41,7 @@
 
 > 读取 `examples/naruto-shanghai/prompt.md`，保留人物、剧情和分镜，把地点换成东京浅草寺。同步改掉江景和指向的地标。另存一版，先给我看改过的模块。
 
-以上五个案例的 `README.md` 放中文请求和成图，`prompt.md` 放可替换的中英文模块，`prompt.txt` 保留当时提交的原文，`result.jpg` 或 `result.png` 保留原图。中文请求是为读者整理的示例。拆解版便于改写，未单独重新出图验证。
+外滩合影和运动漫画这五张图均由 Nano Banana 3 纯文字生成。各自的 `README.md` 放中文请求和成图，`prompt.md` 放可替换的中英文模块，`prompt.txt` 保留当时提交的原文，`result.jpg` 或 `result.png` 保留原图。中文请求是为读者整理的示例。拆解版便于改写，未单独重新出图验证。
 
 同一故事的较早版本放在 `iterations/` 下。整理新案例时保留每一版的原文与成图，改稿另存，避免覆盖。
 

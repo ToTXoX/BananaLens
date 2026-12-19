@@ -6,3 +6,4 @@
 *.pdf binary
 
 examples/**/prompt.txt -text
+docs/index.html -diff linguist-generated=true

@@ -1,6 +1,6 @@
 # BananaLens 命令行参考
 
-[返回使用指南](../README.md) · [生图脚本](../.agents/skills/banana-lens/scripts/nano_banana.py) · [示例图片和提示词](../examples/README.md)
+[BananaLens Skill](./installation.md) · [生图脚本](../.agents/skills/banana-lens/scripts/nano_banana.py) · [创作实验室](../examples/README.md)
 
 用 Agent 画漫画时可以跳过这份文档。以下命令供手动复测、检查配置和排查错误使用，均在仓库根目录运行。脚本使用 Python 3 标准库，无需安装额外依赖。
 

@@ -1,10 +1,12 @@
-# 安装 BananaLens
+# BananaLens Skill
 
-[返回首页](../README.md) · [命令行参考](./cli.md)
+[返回首页](../README.md) · [画风预设](../.agents/skills/banana-lens/presets/README.md) · [七模块模板](../.agents/skills/banana-lens/templates/prompt.md) · [命令行参考](./cli.md)
+
+用一句话告诉 Agent 想画什么。它可以从预设或参考图中提取画法，写出人物、动作和分镜，再交给 Nano Banana 出图。只写提示词时无需密钥。
 
 ## 让 Agent 找到技能
 
-在 GitHub 上选择 **Code → Download ZIP**，解压后任选一种方式使用。
+在本地打开仓库，任选一种方式使用。
 
 - **直接读取**　让智能体访问解压后的项目文件夹，并请它先读取 [`.agents/skills/banana-lens/SKILL.md`](../.agents/skills/banana-lens/SKILL.md)。保留目录结构，方便它按需查阅预设和模板。
 - **安装技能**　如果智能体支持加载技能，把整个 [`banana-lens` 文件夹](../.agents/skills/banana-lens/) 复制到它指定的技能目录。具体路径取决于你使用的工具。
@@ -13,7 +15,7 @@
 
 > 请用 BananaLens 的井上雄彦预设写一份篮球少年特写的提示词，按模块给我看，先不生成图片。
 
-只做画风分析、分镜和提示词整理时，到这里就可以开始了。
+也可以发给 Agent 一到三张参考图，让它先整理画风。改稿时点明要改的地方，例如「线条再细一点，分镜不变」。默认输出目录为 `banana_runs/`。
 
 ## 让 Agent 直接出图
 

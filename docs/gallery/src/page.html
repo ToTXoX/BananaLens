@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BananaLens · 漫画画风库</title>
+<link rel="canonical" href="{{SITE_URL}}">
+<meta name="description" content="浏览 GPT-Images 和 Nano Banana 漫画样图，复制画风提示词，查看生成样图时使用的完整原文。">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:title" content="BananaLens · 漫画画风库">
+<style>/* CSS */</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-1-1H5Q3 3 3 5v9q0 1 1 1h1"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 52 48" width="50" aria-hidden="true">
+      <path stroke="#151513" stroke-width="8" stroke-linecap="round" d="m33 30 13 13"/>
+      <circle fill="#ffda32" stroke="#151513" stroke-width="3.8" cx="21" cy="20" r="18"/>
+      <path d="M5 22Q19 5 37 17Q21 34 5 22" fill="white" stroke="#151513" stroke-width="2.3"/>
+      <circle cx="21" cy="20" r="7"/><circle cx="18.8" cy="17" r="2.6" fill="white"/>
+      <path d="m40 8 6-6m-3 12 8-2" stroke="#151513" stroke-width="2.7"/>
+    </svg>BananaLens
+  </div>
+  <nav>
+    <button id="guide"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.4 2.7Q12 12 12 14m0 2.6v.2"/></svg>怎么用</button>
+    <a href="https://github.com/ToTXoX/BananaLens" target="_blank" rel="noopener">GitHub<svg class="icon"><use href="#arrow"/></svg></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>漫画画风库<svg aria-hidden="true" viewBox="0 0 46 44"><path d="m4 27 6-24 9 3-10 22zm11 3L35 9l6 9-23 16zm6 7 23-6-1 9-22 1z"/></svg></h1>
+      <p>复制画风到生图工具，再写下你想画的内容。</p>
+    </div>
+    <label class="search"><svg class="icon"><use href="#search"/></svg><input id="query" type="search" aria-label="搜索画风、作品或作者" placeholder="搜索画风、作品或作者"></label>
+  </section>
+  <div class="toolbar">
+    <div id="filters" aria-label="按色彩筛选" role="group">
+      <button aria-pressed="true" data-filter="all">全部</button>
+      <button aria-pressed="false" data-filter="color">彩色</button>
+      <button aria-pressed="false" data-filter="mono">黑白</button>
+    </div>
+    <div class="meta"><span id="count" role="status"></span>
+      <select id="model" aria-label="按生图模型筛选"><option value="">全部模型</option><option>GPT-Images</option><option>Nano Banana</option></select>
+    </div>
+  </div>
+  <section id="grid" aria-label="画风列表"></section>
+  <div id="empty" hidden>没有符合条件的画风。<button>清除筛选</button></div>
+  <footer>BananaLens <span>AI 生图样例 · 作品及作者名用于说明画风参考</span></footer>
+</main>
+<template id="card">
+  <article>
+    <button class="preview"><img alt=""><span class="badge"></span></button>
+    <div class="caption"><h2></h2><p></p>
+      <div class="actions">
+        <button class="primary"><svg class="icon"><use href="#copy"/></svg>复制画风</button>
+        <button class="details">详情<svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </article>
+</template>
+<dialog id="help" aria-labelledby="how">
+  <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+  <h2 id="how">怎么复用画风？</h2>
+  <ol>
+    <li>选一张喜欢的样图，点<strong>「复制画风」</strong>。</li>
+    <li>把画风粘贴到对应的生图工具，再补上人物、动作和场景。也可以先在「详情」里写好，一起复制。</li>
+    <li>想看完整写法时，打开<strong>「示例原文」</strong>。只有保留了对应提示词的样图才会显示原文。</li>
+  </ol>
+  <details>
+    <summary>GPT-Images 提示词通用指南</summary>
+    <p id="guideNote"></p>
+  </details>
+  <p>输入内容只在当前页面保留。模型名称标明提示词所属的系列，生成结果会有差异。</p>
+</dialog>
+<dialog id="detail" aria-labelledby="name">
+  <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+  <div class="split">
+    <section class="gallery">
+      <button id="zoom" aria-label="放大样图"><img id="sample" alt=""></button>
+      <div class="pager"><button id="prev" aria-label="上一张">←</button><span id="label" aria-live="polite"></span><button id="next" aria-label="下一张">→</button></div>
+    </section>
+    <section class="editor">
+      <h2 id="name"></h2><p id="by"></p>
+      <div id="modes">
+        <button id="reuse" aria-pressed="true">复用画风</button>
+        <button id="original" aria-pressed="false">示例原文</button>
+      </div>
+      <p id="note"></p>
+      <pre id="text" tabindex="0"></pre>
+      <label id="custom">我想画的内容 <span>选填</span>
+        <textarea id="subject" rows="3" placeholder="写下人物、动作和场景，和画风一起复制"></textarea>
+      </label>
+      <button id="take" class="primary"><svg class="icon"><use href="#copy"/></svg><span>复制画风</span></button>
+    </section>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-label="放大的样图">
+  <button class="close" aria-label="关闭大图"><svg class="icon"><use href="#close"/></svg></button><img alt="">
+</dialog>
+<dialog id="manual" aria-label="手动复制"><button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+  <h2>请手动复制</h2><p>浏览器限制了自动复制，请复制下方已选中的文字。</p><textarea readonly rows="7" aria-label="待复制文字"></textarea>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+document.getElementById('guideNote').textContent = /* GUIDE_NOTE */;
+const catalog = /* DATA */;
+/* APP */
+</script>
+</body>
+</html>

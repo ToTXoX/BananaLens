@@ -1,6 +1,6 @@
 # 外滩合影 · 第一版
 
-[实验画廊](../../../README.md) · [七模块提示词](./prompt.md) · [原始提示词](./prompt.txt) · [原图](./result.jpg)
+[创作实验室](../../../README.md) · [七模块提示词](./prompt.md) · [原始提示词](./prompt.txt) · [原图](./result.jpg)
 
 **你只需要对 Agent 说**
 
