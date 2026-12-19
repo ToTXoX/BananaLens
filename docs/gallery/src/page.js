@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const detail = $('#detail');
 const grid = $('#grid');
-let current, index, activeMode, timer;
+let current, index, timer;
 
 async function copyText(value, message) {
   try {
@@ -113,28 +113,17 @@ function move(n) {
   displayPicture();
 }
 function mode(name) {
-  activeMode = name;
   const pic = current.pictures[index];
   $('#text').textContent = name === 'original' ? pic.prompt : current.style;
   $('#text').scrollTop = 0;
   for (const button of $('#modes').children) button.setAttribute('aria-pressed', button.id === name);
-  $('#custom').hidden = name !== 'reuse';
   $('#note').textContent = {
     reuse:pic.prompt ? '只保留画法，可以搭配自己的题材。' : '这张图仅作参考，可复制本系列的画风。',
     original:'作者生成「' + pic.label + '」时实际使用的完整提示词。'
   }[name];
-  updateAction();
+  $('#take span').textContent = name === 'original' ? '复制示例原文' : '复制画风';
 }
-function updateAction() {
-  $('#take span').textContent = activeMode === 'reuse' ?
-    ($('#subject').value.trim() ? '复制画风和我的内容' : '复制画风') :
-    '复制' + $('#' + activeMode).textContent;
-}
-$('#subject').oninput = updateAction;
-$('#take').onclick = () => {
-  const added = activeMode === 'reuse' ? $('#subject').value.trim() : '';
-  copyText([$('#text').textContent, added].filter(Boolean).join('\n\n'), '已' + $('#take span').textContent);
-};
+$('#take').onclick = () => copyText($('#text').textContent, '已' + $('#take span').textContent);
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
 for (const button of $('#modes').children) button.onclick = () => mode(button.id);
@@ -146,7 +135,7 @@ $('#zoom').onclick = () => {
 $('#lightbox img').onclick = () => $('#lightbox').close();
 $('#guide').onclick = () => $('#help').showModal();
 detail.onkeydown = event => {
-  if (event.target.tagName === 'TEXTAREA' || current.pictures.length === 1) return;
+  if (current.pictures.length === 1) return;
   if (event.key === 'ArrowLeft') move(-1);
   if (event.key === 'ArrowRight') move(1);
 };

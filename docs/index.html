@@ -123,8 +123,6 @@ blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--sun);back
 #modes button{padding:7px 0;border-bottom:4px solid transparent;color:var(--muted)}
 #modes [aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
 #text{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;flex:1;min-height:84px;font:15px/1.75 "Microsoft YaHei",Arial,sans-serif;margin:12px 0 16px;padding-right:10px}
-#custom{font-weight:bold;font-size:14px;margin-bottom:14px}
-#custom span{font-size:12px;font-weight:400;color:var(--muted)}
 textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;margin-top:7px;padding:10px;resize:none;font-weight:400}
 #take{flex:none;height:46px;font-size:16px}
 #lightbox{width:auto;padding:0;max-width:96vw;max-height:96dvh;border:0;box-shadow:none;border-radius:5px}
@@ -139,7 +137,7 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   .search{width:100%}
   .editor{padding:22px}
 }
-@media(max-height:680px){.editor{padding:16px 22px}#modes{margin-top:4px}#subject{height:64px}}
+@media(max-height:680px){.editor{padding:16px 22px}#modes{margin-top:4px}}
 @media(max-width:790px){#count{display:none}}
 @media(max-width:700px){
   header .wrap{height:63px}.brand{font-size:23px;gap:4px;letter-spacing:-1.3px}.brand svg{width:35px}
@@ -159,8 +157,6 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   .editor h2{font-size:22px}#modes{margin:4px 0 6px;gap:14px}
   #by,#note{font-size:13px}#by{margin:0}
   #text{min-height:0;font-size:14px;margin:8px 0 12px;background:var(--paper);padding:8px;border-radius:6px}
-  #subject{height:64px;padding:6px 10px;font-size:16px}
-  #custom{margin-bottom:10px}
   #take{height:42px}
   #help,#manual{padding:22px}
   footer{flex-direction:column;gap:6px}
@@ -237,14 +233,13 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   <h2 id="how">怎么复用画风？</h2>
   <ol>
     <li>选一张喜欢的样图，点<strong>「复制画风」</strong>。</li>
-    <li>把画风粘贴到对应的生图工具，再补上人物、动作和场景。也可以先在「详情」里写好，一起复制。</li>
+    <li>把画风粘贴到对应的生图工具，再补上人物、动作和场景。</li>
     <li>想看完整写法时，打开<strong>「示例原文」</strong>。只有保留了对应提示词的样图才会显示原文。</li>
   </ol>
   <details>
     <summary>GPT-Images 提示词通用指南</summary>
     <p id="guideNote"></p>
   </details>
-  <p>输入内容只在当前页面保留。模型名称标明提示词所属的系列，生成结果会有差异。</p>
 </dialog>
 <dialog id="detail" aria-labelledby="name">
   <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
@@ -261,9 +256,6 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
       </div>
       <p id="note"></p>
       <pre id="text" tabindex="0"></pre>
-      <label id="custom">我想画的内容 <span>选填</span>
-        <textarea id="subject" rows="3" placeholder="写下人物、动作和场景，和画风一起复制"></textarea>
-      </label>
       <button id="take" class="primary"><svg class="icon"><use href="#copy"/></svg><span>复制画风</span></button>
     </section>
   </div>
@@ -281,7 +273,7 @@ const catalog = [{"slug":"naruto-retro-color","title":"火影复古彩绘","cate
 const $ = selector => document.querySelector(selector);
 const detail = $('#detail');
 const grid = $('#grid');
-let current, index, activeMode, timer;
+let current, index, timer;
 
 async function copyText(value, message) {
   try {
@@ -393,28 +385,17 @@ function move(n) {
   displayPicture();
 }
 function mode(name) {
-  activeMode = name;
   const pic = current.pictures[index];
   $('#text').textContent = name === 'original' ? pic.prompt : current.style;
   $('#text').scrollTop = 0;
   for (const button of $('#modes').children) button.setAttribute('aria-pressed', button.id === name);
-  $('#custom').hidden = name !== 'reuse';
   $('#note').textContent = {
     reuse:pic.prompt ? '只保留画法，可以搭配自己的题材。' : '这张图仅作参考，可复制本系列的画风。',
     original:'作者生成「' + pic.label + '」时实际使用的完整提示词。'
   }[name];
-  updateAction();
+  $('#take span').textContent = name === 'original' ? '复制示例原文' : '复制画风';
 }
-function updateAction() {
-  $('#take span').textContent = activeMode === 'reuse' ?
-    ($('#subject').value.trim() ? '复制画风和我的内容' : '复制画风') :
-    '复制' + $('#' + activeMode).textContent;
-}
-$('#subject').oninput = updateAction;
-$('#take').onclick = () => {
-  const added = activeMode === 'reuse' ? $('#subject').value.trim() : '';
-  copyText([$('#text').textContent, added].filter(Boolean).join('\n\n'), '已' + $('#take span').textContent);
-};
+$('#take').onclick = () => copyText($('#text').textContent, '已' + $('#take span').textContent);
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
 for (const button of $('#modes').children) button.onclick = () => mode(button.id);
@@ -426,7 +407,7 @@ $('#zoom').onclick = () => {
 $('#lightbox img').onclick = () => $('#lightbox').close();
 $('#guide').onclick = () => $('#help').showModal();
 detail.onkeydown = event => {
-  if (event.target.tagName === 'TEXTAREA' || current.pictures.length === 1) return;
+  if (current.pictures.length === 1) return;
   if (event.key === 'ArrowLeft') move(-1);
   if (event.key === 'ArrowRight') move(1);
 };

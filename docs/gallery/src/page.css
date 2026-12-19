@@ -90,8 +90,6 @@ blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--sun);back
 #modes button{padding:7px 0;border-bottom:4px solid transparent;color:var(--muted)}
 #modes [aria-pressed=true]{border-color:var(--sun);color:var(--ink)}
 #text{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;flex:1;min-height:84px;font:15px/1.75 "Microsoft YaHei",Arial,sans-serif;margin:12px 0 16px;padding-right:10px}
-#custom{font-weight:bold;font-size:14px;margin-bottom:14px}
-#custom span{font-size:12px;font-weight:400;color:var(--muted)}
 textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;margin-top:7px;padding:10px;resize:none;font-weight:400}
 #take{flex:none;height:46px;font-size:16px}
 #lightbox{width:auto;padding:0;max-width:96vw;max-height:96dvh;border:0;box-shadow:none;border-radius:5px}
@@ -106,7 +104,7 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   .search{width:100%}
   .editor{padding:22px}
 }
-@media(max-height:680px){.editor{padding:16px 22px}#modes{margin-top:4px}#subject{height:64px}}
+@media(max-height:680px){.editor{padding:16px 22px}#modes{margin-top:4px}}
 @media(max-width:790px){#count{display:none}}
 @media(max-width:700px){
   header .wrap{height:63px}.brand{font-size:23px;gap:4px;letter-spacing:-1.3px}.brand svg{width:35px}
@@ -126,8 +124,6 @@ textarea{display:block;width:100%;border:1px solid #bfbfb7;border-radius:8px;mar
   .editor h2{font-size:22px}#modes{margin:4px 0 6px;gap:14px}
   #by,#note{font-size:13px}#by{margin:0}
   #text{min-height:0;font-size:14px;margin:8px 0 12px;background:var(--paper);padding:8px;border-radius:6px}
-  #subject{height:64px;padding:6px 10px;font-size:16px}
-  #custom{margin-bottom:10px}
   #take{height:42px}
   #help,#manual{padding:22px}
   footer{flex-direction:column;gap:6px}
