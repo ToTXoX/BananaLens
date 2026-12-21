@@ -27,6 +27,8 @@ labels:
 <table>
   <tr>
     <td align="center" valign="top"><a href="./examples/helium.png"><img src="./examples/helium.png" width="210" alt="更轻盈了 · Helium"></a><br><strong>更轻盈了 · Helium</strong><br><a href="./examples/helium.txt">示例原文</a></td>
+    <td align="center" valign="top"><a href="./examples/猫娘尾尖落水起火.png"><img src="./examples/猫娘尾尖落水起火.png" width="210" alt="猫娘尾尖落水起火"></a><br><strong>猫娘尾尖落水起火</strong><br>仅供参考</td>
+    <td align="center" valign="top"><a href="./examples/母女%E3%80%81代码与小螃蟹.png"><img src="./examples/母女%E3%80%81代码与小螃蟹.png" width="210" alt="母女、代码与小螃蟹"></a><br><strong>母女、代码与小螃蟹</strong><br>仅供参考</td>
   </tr>
 </table>
 
