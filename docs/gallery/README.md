@@ -51,6 +51,21 @@ Strict Monochrome Contrast: Pure stark black ink and pure flat white paper only;
 </details>
 
 <details>
+<summary><strong>纸白黑墨漫</strong>　黑白漫画 · 轻网点 · 五格短漫　·　<img src="./images/models/openai.svg" width="18" height="18" alt=""> GPT-Images</summary>
+
+```text
+Draw a pure black-and-white Japanese manga manuscript page on dry, matte, uncoated comic paper with barely visible grain. Leave clean white margins and gutters. Ink crisp jet-black panel borders with square corners.
+
+Use smooth, decisive G-pen contours with slight pressure variation. Keep silhouettes clear and interior lines sparse. Group hair into broad locks with very few strand lines. Describe clothing with a few essential folds. Leave pale areas paper white, use a single light flat halftone for midtones, and fill dark shapes with solid jet-black ink (beta). Cut thin white edges into black fills to separate overlapping forms.
+
+Suggest each setting with a few unshaded lines and generous white space. Let the eyes, mouth and posture carry the acting. Use sparse speed lines, sweat drops or vertical stress marks only at key beats. For dramatic silence, a solid black field can frame white silhouettes and reversed white lettering. Keep speech balloons uncluttered and hand-letter the supplied text clearly.
+
+No color, dense cross-hatching, tangled hair strands, overlapping sketch marks, noisy tone gradients, gray airbrushing or glossy digital effects.
+```
+
+</details>
+
+<details>
 <summary><strong>黄金之风</strong>　波普彩稿 · 大块重墨　·　<img src="./images/models/nanobanana-color.svg" width="18" height="18" alt=""> Nano Banana</summary>
 
 ```text

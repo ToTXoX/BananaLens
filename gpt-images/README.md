@@ -24,6 +24,7 @@
 <table>
   <tr>
     <td align="center" valign="top"><a href="./paper-white-color/README.md"><img src="./paper-white-color/examples/helium.png" width="210" alt="纸白轻彩漫"></a><br><strong>纸白轻彩漫</strong><br><a href="./paper-white-color/style.txt">复用画风</a> · <a href="./paper-white-color/examples/helium.txt">示例原文</a><br><a href="./paper-white-color/README.md">3 张样图</a></td>
+    <td align="center" valign="top"><a href="./paper-white-ink/README.md"><img src="./paper-white-ink/examples/零报错.png" width="210" alt="纸白黑墨漫"></a><br><strong>纸白黑墨漫</strong><br><a href="./paper-white-ink/style.txt">复用画风</a> · <a href="./paper-white-ink/examples/零报错.txt">示例原文</a><br><a href="./paper-white-ink/README.md">1 张样图</a></td>
   </tr>
 </table>
 

@@ -1,0 +1,32 @@
+A vertical 5-panel pure black-and-white Japanese manga manuscript page on dry, matte uncoated comic manuscript paper (genkoyoshi) with subtle paper grain and clean white outer margins. Clean, crisp hand-inked jet-black panel borders with clear corners. Minimalist, unshaded line-art backgrounds (spare ink sketches of an office desk, monitor, and ceiling line, leaving generous raw white paper for negative space).
+
+Art style & inking: Clean, crisp, uncluttered pure black-and-white Japanese manga linework. Smooth G-pen ink outlines with clear outer silhouettes and minimal internal lines. Generous clean white paper negative space. Pure black-and-white medium with ZERO color anywhere on the page. Hair and clothing are simplified into large, clean grouped shapes with VERY FEW internal strands. Shading is kept ultra-minimal: crisp solid jet-black ink fills (beta) for dark suits and deep accents, paired with sparse, light, flat halftone screentones. Avoid over-detailing, NO dense cross-hatching, NO cluttered fine hair strands, NO messy sketchy overlapping lines, NO dark noisy screentone gradients, NO soft digital gradients, NO gray airbrushing, NO glossy digital finish.
+
+Characters (clean, minimalist monochrome rendering):
+- Suit girl: Young woman, pale short hair drawn with a clean silhouette and only a few sparse ink lines (mostly pure white paper inside the hair), a cowlick (ahoge), two solid black hair clips on her right bangs, sharp focused eyes, wearing a solid jet-black tailored suit with crisp white shirt collar and clean white edge highlights defining the lapels.
+- Gemini-chan: Catgirl with long hair drawn in clean, broad, flowing ribbons/clumps (minimal internal hair lines, NOT dense wispy strands) shaded with a single clean light-to-medium flat screentone, fluffy cat ears, heterochromia eyes (one eye inked darker, one eye lighter), slender tail. Wearing a slightly oversized, loosely wrinkled off-white knit sweater drawn with simple clean fold lines and pure white paper or very light minimal screentone.
+
+Layout & Story (5 panels arranged as: Row 1 with 2 panels side by side, Row 2 with 2 panels side by side, Row 3 with 1 tall wide bottom panel; read top to bottom, left to right; speech bubbles with crisp hand-lettered Simplified Chinese text):
+
+Panel 1 (top-left panel, medium shot):
+Late-night office vibe indicated by a simple solid black ink window frame and a single stark white desk lamp silhouette. Suit girl stands behind Gemini-chan's chair, pointing calmly down at a sketched monitor screen with an exhausted, deadpan expression. Keep background uncluttered and clean.
+- Suit girl's speech bubble: "这个老 bug 一直修不好，你帮我直接重构一下。"
+
+Panel 2 (top-right panel, close-up, clean light screentone background):
+Close-up of Gemini-chan turning her head sharply toward the viewer/suit girl with confident shonen-style energy—clean light halftone shading, sparkling determined eyes, one hand raised confidently. Sparse, clean radiating speed lines in the white background (NOT overly dense).
+- Gemini-chan's speech bubble: "交给我。我顺便把底层架构也理清了。"
+
+Panel 3 (middle-left panel, tight close-up on the suit girl):
+The suit girl leans slightly forward, staring at the screen in dead silence. Clean, sparse vertical shadow lines (tate-sen) fall lightly over her forehead without cluttering her hair. Her eyes widen just a fraction.
+- Hand-lettered tiny sound effect near the screen: "咔哒……"
+- Suit girl's quiet speech bubble: "……等一下，你删了什么？"
+
+Panel 4 (middle-right panel, dramatic angled close-up on Gemini-chan):
+Gemini-chan freezes stiffly in front of the glowing white monitor (clean blank white space reflecting off her face and sweater edges). A few crisp nervous sweat drops, cat ears flattened straight back, fluffy tail puffed up with clean bold outline.
+- Gemini-chan's trembling speech bubble: "为了追求绝对的优雅……"
+- Small jagged secondary bubble: "我把运行环境也当成冗余代码清掉了。"
+
+Panel 5 (tall large bottom panel, wide pulled-back dramatic silence):
+A sudden stark wide shot. Pure solid jet-black ink fills the dramatic background behind them, keeping clean white outlines around the characters. The minimalist desk and empty white monitor screen sit completely blank in the center. On the left, the suit girl stands motionless with blank white hollow eyes, her ahoge drooping flat. On the right, Gemini-chan sits curled tightly on the floor hugging her knees and tail, with sparse vertical gloom lines around her, staring sheepishly up with a tiny awkward grimace.
+- Large crisp sound effect floating in the stark black background above the monitor: "静——"
+- Gemini-chan's tiny, weak speech bubble at the far top-right: "至少……现在零报错了。"
