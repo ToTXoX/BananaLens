@@ -73,3 +73,30 @@ test('缺图、封面不存在或重名时指出对应画风，避免错误配�
   write('新画风/examples/1.png');
   assert.throws(load,/新画风.*同名样图/);
 });
+
+test('切图保留标签，优先本图原文，缺失时注明同画风来源', () => {
+  const vm = require('node:vm');
+  const nodes = {};
+  const get = id => nodes[id] ??= {value:'', dataset:{}, setAttribute(k,v){ this[k]=v; }};
+  get('#modes').children = ['reuse','original'].map(id => Object.assign(get('#'+id), {id}));
+  const context = vm.createContext({
+    catalog: [], document: {querySelector:get, querySelectorAll:()=>[]},
+    item: {style:'画法', pictures:[{label:'甲'}, {label:'乙',prompt:'B'}, {label:'丙',prompt:'C'}]}
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'page.js'),'utf8'), context);
+  vm.runInContext("current=item; index=0; selectedMode='reuse'; displayPicture()", context);
+  assert.equal(get('#original').hidden,false);
+  get('#original').onclick();
+  assert.equal(get('#text').textContent,'B');
+  assert.match(get('#note').textContent,/来自.*乙/);
+  get('#prev').onclick();
+  assert.equal(get('#text').textContent,'C');
+  assert.equal(get('#original')['aria-pressed'],true);
+  get('#next').onclick();
+  assert.equal(get('#text').textContent,'B');
+  get('#reuse').onclick();
+  get('#next').onclick();
+  assert.equal(get('#text').textContent,'画法');
+  vm.runInContext("current.pictures.length=1; move(1)", context);
+  assert.equal(get('#original').hidden,true);
+});

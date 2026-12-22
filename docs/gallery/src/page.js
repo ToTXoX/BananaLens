@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const detail = $('#detail');
 const grid = $('#grid');
-let current, index, timer;
+let current, index, timer, selectedMode;
 
 async function copyText(value, message) {
   try {
@@ -52,6 +52,7 @@ for (const item of catalog) {
     btn.onclick = () => {
       current = item;
       index = 0;
+      selectedMode = 'reuse';
       $('#name').textContent = item.title;
       $('#by').replaceChildren([item.artist, item.category].filter(Boolean).join(' · ') + ' / ', modelLabel(item.model));
       displayPicture();
@@ -104,8 +105,7 @@ function displayPicture() {
   $('#sample').alt = pic.label;
   $('#label').textContent = pic.label + (total > 1 ? '　' + (index+1) + ' / ' + total : '');
   $('#prev').hidden = $('#next').hidden = total === 1;
-  $('#original').hidden = !pic.prompt;
-  mode('reuse');
+  mode(selectedMode);
 }
 function move(n) {
   const total = current.pictures.length;
@@ -114,14 +114,17 @@ function move(n) {
 }
 function mode(name) {
   const pic = current.pictures[index];
-  $('#text').textContent = name === 'original' ? pic.prompt : current.style;
+  const source = pic.prompt ? pic : current.pictures.find(p => p.prompt);
+  $('#original').hidden = !source;
+  selectedMode = source ? name : 'reuse';
+  const original = selectedMode === 'original';
+  $('#text').textContent = original ? source.prompt : current.style;
   $('#text').scrollTop = 0;
-  for (const button of $('#modes').children) button.setAttribute('aria-pressed', button.id === name);
-  $('#note').textContent = {
-    reuse:pic.prompt ? '只保留画法，可以搭配自己的题材。' : '这张图仅作参考，可复制本系列的画风。',
-    original:'作者生成「' + pic.label + '」时实际使用的完整提示词。'
-  }[name];
-  $('#take span').textContent = name === 'original' ? '复制示例原文' : '复制画风';
+  for (const button of $('#modes').children) button.setAttribute('aria-pressed', button.id === selectedMode);
+  $('#note').textContent = original
+    ? (source === pic ? '当前样图' : '当前样图未收录原文，以下示例来自同画风的') + '「' + source.label + '」。'
+    : '只保留画法，可以搭配自己的题材。';
+  $('#take span').textContent = original ? '复制示例原文' : '复制画风';
 }
 $('#take').onclick = () => copyText($('#text').textContent, '已' + $('#take span').textContent);
 $('#prev').onclick = () => move(-1);
